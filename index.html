@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <style>
+    body { font-family: sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; }
+    #title { flex: 1; padding: 6px; }
+    #error { color: #c00; min-height: 1.2em; }
+    ul { padding: 0; }
+    li { display: flex; gap: 8px; align-items: center; padding: 6px 0; list-style: none; }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    li.done span { text-decoration: line-through; color: #777; }
+  </style>
+</head>
+<body>
+  <h1>Task Manager</h1>
+  <form id="form">
+    <input id="title" placeholder="New task title" aria-label="Task title">
+    <button>Add</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <ul id="list"></ul>
+
+  <script>
+    const list = document.getElementById("list");
+    const input = document.getElementById("title");
+    const errorBox = document.getElementById("error");
+
+    async function api(url, method = "GET", body) {
+      const res = await fetch(url, {
+        method,
+        headers: body ? { "Content-Type": "application/json" } : {},
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Request failed (" + res.status + ")");
+      }
+      return res.status === 204 ? null : res.json();
+    }
+
+    // Run an action, show any error, then reload the list from the server.
+    async function run(action) {
+      errorBox.textContent = "";
+      try { await action(); }
+      catch (e) { errorBox.textContent = e.message; }
+      try { render(await api("/tasks")); }
+      catch (e) { errorBox.textContent = "Cannot reach the server"; }
+    }
+
+    function render(tasks) {
+      list.replaceChildren(...tasks.map(task => {
+        const li = document.createElement("li");
+        li.className = task.completed ? "done" : "";
+
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = task.completed;
+        box.onchange = () => run(() => api("/tasks/" + task.id, "PATCH", { completed: box.checked }));
+
+        const text = document.createElement("span");
+        text.textContent = task.title;
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.onclick = () => run(() => api("/tasks/" + task.id, "DELETE"));
+
+        li.append(box, text, del);
+        return li;
+      }));
+    }
+
+    document.getElementById("form").onsubmit = event => {
+      event.preventDefault();
+      run(async () => {
+        await api("/tasks", "POST", { title: input.value });
+        input.value = "";
+      });
+    };
+
+    run(async () => {});
+  </script>
+</body>
+</html>
