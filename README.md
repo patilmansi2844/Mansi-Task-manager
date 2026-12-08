@@ -43,7 +43,7 @@ Uses a temporary database and port 5055.
 | Complete first and refresh | Stayed complete | [View](Screenshots/2-completed.png) |
 | Delete second | Task was removed | [View](Screenshots/3-deleted.png) |
 | Submit blank title | Error shown, no task created | [View](Screenshots/4-blank.png) |
-| Restart backend | Remaining task survived, still complete | [View](Screenshots/5-restart.png) |
+| Restart backend | Completed task survived (screenshot from an earlier run with task "read chap") | [View](Screenshots/5-Resarted.png) |
 
 ### Automated test output
 ```
