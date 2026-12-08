@@ -39,11 +39,25 @@ Uses a temporary database and port 5055.
 ## Acceptance evidence
 | Check | Actual result | Screenshot |
 |---|---|---|
-| Add two tasks, both incomplete | TODO | screenshots/1-added.png |
-| First stays complete after refresh | TODO | screenshots/2-completed.png |
-| Second task deleted | TODO | screenshots/3-deleted.png |
-| Blank title rejected with visible error | TODO | screenshots/4-blank.png |
-| Data survives backend restart | TODO | screenshots/5-restart.png |
+| Add two tasks | Both appeared as incomplete | [View](Screenshots/1-added.png) |
+| Complete first and refresh | Stayed complete | [View](Screenshots/2-completed.png) |
+| Delete second | Task was removed | [View](Screenshots/3-deleted.png) |
+| Submit blank title | Error shown, no task created | [View](Screenshots/4-blank.png) |
+| Restart backend | Remaining task survived, still complete | [View](Screenshots/5-restart.png) |
+
+### Automated test output
+```
+PASS two tasks created as incomplete
+PASS first task marked complete
+PASS second task deleted
+PASS blank title returns 400
+PASS whitespace title returns 400
+PASS PATCH unknown id returns 404
+PASS DELETE unknown id returns 404
+PASS non-boolean completed returns 400
+PASS data survives restart
+All checks passed
+```
 
 ## Known limitations
 - No login; the server listens on 127.0.0.1 only.
