@@ -37,6 +37,8 @@ Uses a temporary database and port 5055.
     ./venv/bin/python test_app.py          (Linux / macOS)
 
 ## Acceptance evidence
+Screenshots were taken before a styling-only update to the page.
+
 | Check | Actual result | Screenshot |
 |---|---|---|
 | Add two tasks | Both appeared as incomplete | [View](Screenshots/1-added.png) |
