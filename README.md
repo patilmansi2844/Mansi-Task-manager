@@ -1,6 +1,10 @@
-# Task Manager (REST API + Simple UI)
+# Mansi's Task Manager (REST API + Simple UI)
 
 A shared task list for one computer. Stack: Python, Flask, SQLite, plain HTML/JavaScript.
+
+## Extra features
+- Edit a task title with the **Edit** button.
+- Filter the list: All, Unfinished or Completed.
 
 ## Install and run
 Requires Python 3.9+.
@@ -37,7 +41,7 @@ Uses a temporary database and port 5055.
     ./venv/bin/python test_app.py          (Linux / macOS)
 
 ## Acceptance evidence
-Screenshots were taken before a styling-only update to the page.
+Screenshots were taken before a later update to the page (styling, Edit button and filters).
 
 | Check | Actual result | Screenshot |
 |---|---|---|
@@ -65,4 +69,4 @@ All checks passed
 - No login; the server listens on 127.0.0.1 only.
 - Runs on Flask's development server; not intended for deployment.
 - The list does not auto-refresh across open tabs.
-- The UI cannot edit titles (the API can).
+- The selected filter resets to All when the page is refreshed.
